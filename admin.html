@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="noindex,nofollow"><title>Panel · AF Kiosco</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#111;--mut:#777;--line:#e8e8e8;--pk:#ff3d8b;--pkl:#ffe6f1;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#fafafa;color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;width:100%}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--pk);outline-offset:1px}
+button{cursor:pointer;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;transition:transform .12s}
+button:active{transform:scale(.96)}
+button.pk{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.pn{background:var(--pk);color:#fff;border-color:var(--pk)}
+#lg{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+#lf{width:100%;max-width:320px;display:grid;gap:10px}
+#lf h1{margin:0 0 6px;font-size:1.3rem}
+#le{color:#d93025;min-height:1.2em;margin:0;font-size:.85rem}
+header{display:flex;align-items:center;gap:10px;padding:14px 20px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header b{flex:1}
+#st{color:var(--pk);font-size:.85rem}
+#tb{display:flex;gap:6px;padding:14px 20px 0;flex-wrap:wrap}
+#tb button[aria-pressed="true"]{background:var(--pk);color:#fff;border-color:var(--pk)}
+.tab{padding:14px 20px 60px;max-width:1000px}
+.lay>*{min-width:0}
+.lay{display:grid;grid-template-columns:210px 1fr;gap:18px;align-items:start}
+@media(max-width:720px){.lay{grid-template-columns:1fr}}
+#sc{display:flex;flex-direction:column;gap:6px}
+@media(max-width:720px){#sc{flex-direction:row;overflow-x:auto}#sc button{flex:none}}
+#sc button{text-align:left;display:flex;justify-content:space-between;gap:10px}
+#sc button small{color:var(--mut)}
+#sc button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#sc button[aria-pressed="true"] small{color:#ccc}
+.hd{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.hd input#sn{font-weight:700;max-width:230px}
+.hd .sp{flex:1}
+.hd .bk{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.85rem;color:var(--mut)}
+.hd .bk input{width:70px}.hd .bk select{width:auto}
+#pl{display:grid;gap:10px}
+.pc{display:grid;grid-template-columns:84px 1fr;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;animation:up .3s both}
+@media(max-width:560px){header b{flex-basis:100%}.hd input#sn{max-width:none;flex:1 1 100%}}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.th{position:relative;width:84px;height:84px;border-radius:14px;background:#f2f2f2;display:flex;align-items:center;justify-content:center;color:#aaa;font-weight:700;overflow:hidden;cursor:pointer;border:1.5px dashed #ccc}
+.th img{width:100%;height:100%;object-fit:contain;background:#fff}
+.th em{position:absolute;inset:auto 0 0 0;background:rgba(17,17,17,.7);color:#fff;font-size:.72rem;text-align:center;padding:3px;font-style:normal}
+.th:hover{border-color:var(--pk)}
+.f{display:grid;gap:6px;grid-template-columns:1fr 1fr}
+.g{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media(max-width:560px){.pc{grid-template-columns:1fr}.f{grid-template-columns:1fr}}
+.pr{display:flex;align-items:center;gap:4px;font-weight:700;width:auto;white-space:nowrap}
+.pr input{width:105px}
+.pr input{font-weight:700}
+.g select{width:auto}
+.sw{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.9rem}
+.sw input{position:absolute;opacity:0;width:0}
+.sw i{width:42px;height:24px;border-radius:12px;background:#ccc;position:relative;transition:background .2s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw input:checked+i{background:var(--pk)}
+.sw input:checked+i::after{transform:translateX(18px)}
+.sw input:focus-visible+i{outline:2px solid var(--pk);outline-offset:2px}
+.ac{margin-left:auto;display:flex;gap:6px}
+.pc.off{opacity:.6;background:#f3f3f3}
+.bne{position:relative;width:100%;aspect-ratio:16/5;border-radius:14px;overflow:hidden;background:#fff;border:1.5px dashed #ccc;touch-action:none;cursor:grab;user-select:none}
+.bne img{position:absolute;max-width:none}
+#bnp{inset:0;width:100%;height:100%;object-fit:cover}
+#bnh{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:.85rem;pointer-events:none;text-align:center;padding:10px}
+.bt2{display:block;border:1.5px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;text-align:center;background:#fff}
+.em{color:var(--mut);padding:30px;text-align:center}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;max-width:560px;display:grid;gap:12px;margin-bottom:14px}
+.box p{margin:0;color:var(--mut)}
+label.l{font-size:.85rem;color:var(--mut);display:grid;gap:4px}
+.pmr{display:grid;grid-template-columns:1.3fr .7fr .7fr auto;gap:6px;align-items:center}
+.pmr.h{font-size:.78rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<div id="lg"><form id="lf"><h1>Panel AF Kiosco</h1><input id="u" placeholder="Usuario" autocomplete="username" required><input id="p" type="password" placeholder="Contraseña" autocomplete="current-password" required><button class="pk">Entrar</button><p id="le" role="alert"></p></form></div>
+<div id="app" hidden>
+<header><b>Panel AF Kiosco</b><span id="st"></span><button class="pn" id="pub">Publicar en la tienda</button><button id="dl">Descargar copia</button><button id="lo">Salir</button></header>
+<div id="tb"><button data-t="pr" aria-pressed="true">Productos</button><button data-t="xl" aria-pressed="false">Excel</button><button data-t="aj" aria-pressed="false">Tienda y descuentos</button></div>
+<section class="tab" id="t-pr">
+ <p><input id="q" type="search" placeholder="Buscar un producto en todas las secciones" style="max-width:380px"></p>
+ <div class="lay">
+  <div><div id="sc"></div><p><button id="sa" class="pk" style="width:100%;margin-top:8px">+ Nueva sección</button></p></div>
+  <div>
+   <div class="hd" id="sh"><input id="sn" aria-label="Nombre de la sección"><button id="su" type="button" title="Mover antes en la tienda">↑ Subir</button><button id="sb" type="button" title="Mover después en la tienda">↓ Bajar</button><span class="sp"></span><span class="bk">Precios <input id="bx" type="number" placeholder="%" aria-label="Porcentaje"> % <select id="bs"><option value="sec">esta sección</option><option value="all">toda la tienda</option></select><button id="bp">Aplicar</button></span><button id="sd">Eliminar sección</button></div>
+   <p><button id="pa" class="pn">+ Agregar producto</button></p>
+   <div id="pl"></div><datalist id="cl"></datalist>
+  </div>
+ </div>
+</section>
+<section class="tab" id="t-xl" hidden>
+<div class="box"><b>Excel de productos</b><p>Bajá todo lo que hay en la tienda en un Excel, editá precios, stock o lo que quieras, y volvé a cargarlo. Los productos se reconocen por <b>Sección + Producto</b>. Si agregás una fila nueva, se crea el producto.</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="pn" id="xe">Descargar Excel con todo el stock</button><label class="bt2">Importar Excel<input type="file" id="xf" accept=".xlsx,.xls,.csv" hidden></label></div>
+ <label class="l" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="xo" style="width:auto"> Ocultar de la tienda los productos que no estén en el Excel</label>
+ <p id="xm" role="status"></p>
+ <details><summary>Columnas del Excel</summary><p>Sección · Producto · Detalle · Precio · Precio antes (0 para quitar la oferta) · Stock (Sí/No o cantidad) · Visible (Sí/No) · Tipo (Normal, Personalizable, Con aderezos) · Foto (URL). También entiendo archivos simples con nombre, precio y stock.</p></details></div>
+<div class="box"><b>Nube gratuita (GitHub)</b><p>Con esto publicás la tienda y guardás el Excel en tu propio repositorio de GitHub, sin subir archivos a mano. Pegá acá el token que te da GitHub (queda guardado solo en este navegador).</p>
+ <label class="l">Repositorio (usuario/nombre)<input id="gr" placeholder="sdjtvmedios/kioscoany"></label>
+ <label class="l">Rama<input id="gb" placeholder="main"></label>
+ <label class="l">Token de GitHub<input id="gt" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="gtest">Probar conexión</button><button type="button" class="pn" id="gpub">Publicar tienda ahora</button></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="gxs">Guardar Excel en la nube</button><button type="button" id="gxl">Traer Excel de la nube</button></div>
+ <p id="gm" role="status"></p>
+ <details><summary>¿Cómo consigo el token? (una sola vez)</summary><p>1) Entrá a github.com → tu foto → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.<br>2) Nombre: Panel AF Kiosco. En “Repository access” elegí <b>Only select repositories</b> y marcá <b>kioscoany</b>.<br>3) En “Repository permissions” poné <b>Contents: Read and write</b>.<br>4) Generá el token, copialo (empieza con github_pat_) y pegalo arriba. No lo compartas con nadie.</p></details></div>
+<div class="box"><b>Fotos</b><p>Si hay fotos guardadas dentro del catálogo (lo hacen pesado y lento), pasalas al hosting de imágenes. Necesitás la clave de ImgBB cargada en “Tienda y descuentos”.</p><button type="button" id="fmv">Pasar fotos al hosting</button><p id="fmm" role="status"></p></div>
+</section>
+<section class="tab" id="t-aj" hidden>
+ <div class="box"><b>Tienda</b><label class="l">Nombre del kiosco<input id="tn"></label><label class="l">Frase debajo del nombre<input id="tl"></label><label class="l">WhatsApp de pedidos (con código de país)<input id="aw"></label><label class="l">Mensaje de agradecimiento al cliente<textarea id="tg" rows="3"></textarea></label><label class="l">Máximo de unidades por producto en cada pedido<input id="tlm" type="number" min="1" max="99"></label><label class="l">Alias o CVU para transferencias<input id="pal"></label><label class="l">Titular de la cuenta<input id="pti"></label></div>
+<div class="box"><b>Ubicación del kiosco</b><p>Se muestra al final de la tienda con un mapa y el botón “Cómo llegar”, para que sepan dónde estás. Escribí la dirección y tocá “Ubicar en el mapa”.</p>
+ <label class="l">Dirección (calle y número)<input id="ud" placeholder="Calle 550 N° 830"></label>
+ <label class="l">Localidad<input id="uz" placeholder="Gobernador J. A. Costa, Florencio Varela, Buenos Aires"></label>
+ <label class="l">Referencia (esquina, entre calles…)<input id="ur" placeholder="Esquina 515"></label>
+ <label class="l">Enlace de Google Maps (botón “Cómo llegar”)<input id="ue" placeholder="https://maps.app.goo.gl/…"></label>
+ <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" class="pn" id="ub">Ubicar en el mapa</button><button type="button" id="ux">Quitar mapa</button><small id="us" style="color:var(--mut)"></small></div>
+ <div style="display:flex;gap:8px"><label class="l" style="flex:1">Latitud<input id="ula" inputmode="decimal"></label><label class="l" style="flex:1">Longitud<input id="ulo" inputmode="decimal"></label></div></div>
+ <div class="box"><b>Redes sociales</b><p>Aparecen como iconos al final de la tienda, junto con WhatsApp (que usa el número de pedidos). Dejá Facebook vacío si no querés mostrarlo.</p>
+ <label class="l">Instagram<input id="rig" placeholder="https://www.instagram.com/…"></label>
+ <label class="l">TikTok<input id="rtt" placeholder="https://www.tiktok.com/@…"></label>
+ <label class="l">Facebook<input id="rfb" placeholder="https://www.facebook.com/…"></label></div>
+ <div class="box"><b>Hosting de imágenes (gratis)</b><p>Para que las fotos queden guardadas en internet y no pesen dentro del catálogo, conectá ImgBB: creá una cuenta en imgbb.com, copiá tu clave en api.imgbb.com y pegala acá. La clave queda solo en este navegador y no se publica.</p><label class="l">Clave de ImgBB<input id="ik" type="password" autocomplete="off"></label><p id="im2"></p></div>
+ <div class="box"><b>Cómo publicar tus cambios</b><p>Automático: conectá GitHub en la pestaña Excel y tocá “Publicar en la tienda” (arriba). En 1 o 2 minutos se ve en la web. Manual: tocá “Descargar copia” y reemplazá catalogo.json en tu repositorio.</p></div>
+ <div class="box"><b>Icono del sitio</b><p>Es el iconito de la pestaña del navegador. Subí un PNG o .ico cuadrado. Si no subís nada, se usa el icono de tienda.</p><div style="display:flex;gap:12px;align-items:center"><div id="fvp" class="th" style="width:56px;height:56px;cursor:default"></div><div style="display:grid;gap:6px"><label class="bt2">Subir PNG o .ico<input type="file" id="fvf" accept="image/*,.ico" hidden></label><button type="button" id="fvx">Usar el de tienda</button></div></div></div>
+ <div class="box"><b>Apariencia</b>
+  <label class="l">Color principal<input type="color" id="cac" style="height:42px;padding:4px"></label>
+  <div><small style="color:var(--mut)">Fondo de la página (se ve alrededor del panel blanco de la tienda)</small><div id="fo" style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap"></div></div>
+  <label class="l">Otro color de fondo<input type="color" id="fci" style="height:42px;padding:4px"></label>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label class="bt2">Subir imagen de fondo<input type="file" id="fbf" accept="image/*" hidden></label><button type="button" id="fbx">Quitar imagen</button><small id="fbs" style="color:var(--mut)"></small></div>
+  </div>
+ <div class="box"><b>Horario</b><div style="display:flex;gap:8px"><label class="l" style="flex:1">Abre<input type="time" id="hd"></label><label class="l" style="flex:1">Cierra<input type="time" id="hh"></label></div><label class="sw"><input type="checkbox" id="hc"><i></i><span>Cerrar la tienda por ahora</span></label><p>Si dejás el horario vacío, no se muestra “Abierto/Cerrado” en la tienda.</p></div>
+ <div class="box"><b>Códigos de descuento</b><div class="pmr h"><span>Código</span><span>Descuento %</span><span>Mín. productos</span><span></span></div><div id="pm"></div><button id="pnw">+ Agregar código</button></div>
+ <div class="box"><label class="l">Cargar un catalogo.json guardado<input type="file" id="lj" accept=".json"></label></div>
+</section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script type="application/json" id="fb">{"config":{"wsp":"5491162633885","nombre":"AF Kiosco","lema":"Todo lo que necesitás, rápido.","gracias":"Recibimos tu pedido y ya lo estamos preparando. Gracias por elegirnos, ¡que lo disfrutes!","secciones":["Ofertas","Navidad","Comida","Sublimación","Snacks","Promos","Gaseosas","Energizantes","Alcohol","Hielo","Alfajores","Golosinas","Galletitas","Mate","Higiene","Limpieza","Varios","Stickers"],"limite":10,"promos":[{"codigo":"QLOCURA","pct":5,"min":10}],"pago":{"alias":"OROANY8486","titular":"OROÑO ANY ELIZABETH"},"acento":"#ff3d8b","fondo":"#111111","horario":{"desde":"10:00","hasta":"03:00","cerrado":false},"ubicacion":{"direccion":"Calle 550 N° 830","detalle":"Esquina 515","zona":"Gobernador J. A. Costa, Florencio Varela, Buenos Aires","enlace":"https://maps.app.goo.gl/nFuEkzQD35LQaejh9","lat":-34.815194,"lng":-58.298528},"redes":{"instagram":"https://www.instagram.com/sublimayf/","tiktok":"https://www.tiktok.com/@anybet20","facebook":""}},"productos":[{"cat":"Promos","nombre":"Combo Fernet + Coca","detalle":"Fernet Branca 750 ml + Coca-Cola 2,25 L","precio":21500,"tipo":0,"stock":true,"img":"https://i.ibb.co/KjR1ybwp/4515d3fd6f34.jpg"},{"cat":"Promos","nombre":"Combo Fernet + Coca + Hielo","detalle":"Fernet 750 ml + Coca 2,25 L + hielo 3 kg","precio":23500,"tipo":0,"stock":true,"img":"https://i.ibb.co/kskStQ3b/98e492aa3661.jpg"},{"cat":"Promos","nombre":"Combo Pancho + Gaseosa","detalle":"1 Pancho común + 1 Coca-Cola 500 ml","precio":5200,"tipo":2,"stock":true,"img":"https://i.ibb.co/FLRPmR0j/ef1b911b8646.jpg"},{"cat":"Comida","nombre":"Pancho común","detalle":"1 pancho con aderezos a elección","precio":3200,"tipo":2,"stock":true,"img":""},{"cat":"Comida","nombre":"Pancho doble","detalle":"2 salchichas con aderezos a elección","precio":4800,"tipo":2,"stock":true,"img":""},{"cat":"Comida","nombre":"Prepizza","detalle":"Con salsa, lista para hornear","precio":2600,"tipo":0,"stock":true,"img":""},{"cat":"Comida","nombre":"Prepizza con queso","detalle":"Con salsa y mozzarella","precio":3600,"tipo":0,"stock":false,"img":"","visible":false},{"cat":"Comida","nombre":"Tostado de jamón y queso","detalle":"Calentito","precio":4200,"tipo":0,"stock":false,"img":"","visible":false},{"cat":"Comida","nombre":"Sándwich de miga","detalle":"Jamón y queso, x3","precio":3800,"tipo":0,"stock":false,"img":"","visible":false},{"cat":"Snacks","nombre":"Lay’s Clásicas","detalle":"Conocida · 85 g","precio":3100,"tipo":0,"stock":true,"img":"https://i.ibb.co/sdG5pbXh/887ac507be05.jpg"},{"cat":"Snacks","nombre":"Doritos Queso","detalle":"Conocida · 77","precio":3300,"tipo":0,"stock":true,"img":"https://i.ibb.co/wZmbYVWt/13d66f23d8b1.jpg"},{"cat":"Snacks","nombre":"Cheetos","detalle":"Conocida · 95 g","precio":2500,"tipo":0,"stock":true,"img":"https://i.ibb.co/Gz49n6C/96781c3f4ecd.jpg"},{"cat":"Snacks","nombre":"Pringles Original","detalle":"Conocida · 124 g","precio":5500,"tipo":0,"stock":false,"img":"https://i.ibb.co/M5fjjWdQ/f90c8f434d5b.jpg"},{"cat":"Snacks","nombre":"Papas Pay","detalle":"Económica · 75 g","precio":1700,"tipo":0,"stock":true,"img":"https://i.ibb.co/fzLTCRL0/cb4bd4c8fe3e.jpg"},{"cat":"Snacks","nombre":"Chizitos Pehuamar","detalle":"Económica · 70 g","precio":1500,"tipo":0,"stock":true,"img":"https://i.ibb.co/bjMjsSVc/71e5bbb7fe9a.jpg"},{"cat":"Snacks","nombre":"Palitos Pehuamar","detalle":"Económica · 100 g","precio":1800,"tipo":0,"stock":true,"img":"https://i.ibb.co/N2wbvT9v/654f76b9cfb3.jpg"},{"cat":"Snacks","nombre":"Maní Tipo Japones","detalle":"Económica · 100 g","precio":1600,"tipo":0,"stock":true,"img":"https://i.ibb.co/8qvZrLb/b3ddc0ac911d.jpg"},{"cat":"Snacks","nombre":"Barra de cereal Cereal Mix Manzana","detalle":"Light · 1 u.","precio":900,"tipo":0,"stock":true,"img":"https://i.ibb.co/XxNSQmNF/e403703e4dd5.jpg"},{"cat":"Snacks","nombre":"Galletas de arroz","detalle":"Light · paquete","precio":2200,"tipo":0,"stock":true,"img":"https://i.ibb.co/GfMdFD44/20485f3c0a36.jpg"},{"cat":"Gaseosas","nombre":"Coca-Cola 500 ml","detalle":"Botella","precio":2200,"tipo":0,"stock":true,"img":"https://i.ibb.co/c4CR8np/69279c6bf8b8.jpg"},{"cat":"Gaseosas","nombre":"Coca-Cola 1,5 L","detalle":"Botella","precio":3600,"tipo":0,"stock":false,"img":"https://i.ibb.co/7JL15NgM/1ceda3999890.jpg"},{"cat":"Gaseosas","nombre":"Coca-Cola 2,25 L","detalle":"Botella","precio":4200,"tipo":0,"stock":true,"img":"https://i.ibb.co/KcjZqPg9/4c73d965a8cd.jpg"},{"cat":"Gaseosas","nombre":"Coca-Cola Zero 500 ml","detalle":"Botella","precio":2200,"tipo":0,"stock":false,"img":"https://i.ibb.co/f6Sb6br/d0541481b222.jpg","visible":false},{"cat":"Gaseosas","nombre":"Sprite 500 ml","detalle":"Botella","precio":2100,"tipo":0,"stock":false,"img":"","visible":false},{"cat":"Gaseosas","nombre":"Fanta 500 ml","detalle":"Botella","precio":2100,"tipo":0,"stock":false,"img":"","visible":false},{"cat":"Gaseosas","nombre":"Pepsi 500 ml","detalle":"Botella","precio":2000,"tipo":0,"stock":false,"img":"","visible":false},{"cat":"Gaseosas","nombre":"7UP 500 ml","detalle":"Botella","precio":2000,"tipo":0,"stock":false,"img":"","visible":false},{"cat":"Gaseosas","nombre":"Manaos Cola 2,25 L","detalle":"Botella","precio":2500,"tipo":0,"stock":true,"img":"https://i.ibb.co/Z4ZQcDQ/1615a518e11f.jpg"},{"cat":"Gaseosas","nombre":"Agua Villavicencio","detalle":"Sin gas 1.5 lt","precio":2800,"tipo":0,"stock":true,"img":"https://i.ibb.co/KzXsMb03/e8b25ca442ad.jpg"},{"cat":"Gaseosas","nombre":"Cepita Naranja","detalle":"Caja 1 L","precio":2800,"tipo":0,"stock":true,"img":"https://i.ibb.co/N2LTQTHk/90f5110d1aa4.jpg"},{"cat":"Energizantes","nombre":"Monster Energy","detalle":"Lata 473 ml","precio":3200,"tipo":0,"stock":true,"img":""},{"cat":"Energizantes","nombre":"Monster Ultra","detalle":"Lata 473 ml","precio":3300,"tipo":0,"stock":true,"img":""},{"cat":"Energizantes","nombre":"Red Bull","detalle":"Lata 250 ml","precio":3500,"tipo":0,"stock":true,"img":""},{"cat":"Energizantes","nombre":"Speed Unlimited","detalle":"Lata 250 ml","precio":2300,"tipo":0,"stock":true,"img":""},{"cat":"Energizantes","nombre":"Gatorade Naranja","detalle":"Botella 500 ml","precio":2400,"tipo":0,"stock":true,"img":""},{"cat":"Alcohol","nombre":"Fernet Branca 750 ml","detalle":"Botella","precio":18500,"tipo":0,"stock":true,"img":""},{"cat":"Alcohol","nombre":"Cerveza Quilmes","detalle":"Lata 473 ml","precio":2100,"tipo":0,"stock":true,"img":""},{"cat":"Alcohol","nombre":"Cerveza Brahma","detalle":"Lata 473 ml","precio":2000,"tipo":0,"stock":true,"img":""},{"cat":"Alcohol","nombre":"Vino Santa Filomena Patero","detalle":"Botella 700 ml","precio":5500,"tipo":0,"stock":true,"img":""},{"cat":"Hielo","nombre":"Hielo en bolsa 3 kg","detalle":"Cubos, bolsa sellada","precio":2500,"tipo":0,"stock":true,"img":""},{"cat":"Alfajores","nombre":"Jorgito Chocolate","detalle":"1 u.","precio":1100,"tipo":0,"stock":true,"img":""},{"cat":"Alfajores","nombre":"Guaymallén Triple Negro","detalle":"Dulce de leche, 1 u.","precio":900,"tipo":0,"stock":true,"img":""},{"cat":"Alfajores","nombre":"Cachafaz Triple ","detalle":"Chocolate, 1 u.","precio":2200,"tipo":0,"stock":false,"img":""},{"cat":"Alfajores","nombre":"Havanna","detalle":"Chocolate, 1 u.","precio":2600,"tipo":0,"stock":false,"img":""},{"cat":"Alfajores","nombre":"Terrabusi Triple","detalle":"Dulce de Leche, 1 u.","precio":1200,"tipo":0,"stock":true,"img":""},{"cat":"Alfajores","nombre":"Capitán del Espacio","detalle":"Dulce de leche, 1 u.","precio":1500,"tipo":0,"stock":true,"img":""},{"cat":"Golosinas","nombre":"Bon o Bon","detalle":"Caja 15 u.","precio":6500,"tipo":0,"stock":true,"img":""},{"cat":"Golosinas","nombre":"Mantecol","detalle":"Barra 110 g","precio":3200,"tipo":0,"stock":true,"img":""},{"cat":"Golosinas","nombre":"Rhodesia","detalle":"Paquete 3 u.","precio":1300,"tipo":0,"stock":true,"img":""},{"cat":"Golosinas","nombre":"Beldent Menta","detalle":"1 u.","precio":900,"tipo":0,"stock":true,"img":""},{"cat":"Golosinas","nombre":"Mogul Gomitas","detalle":"35 g","precio":1100,"tipo":0,"stock":true,"img":""},{"cat":"Golosinas","nombre":"Cofler Block","detalle":"38 g","precio":1800,"tipo":0,"stock":true,"img":""},{"cat":"Golosinas","nombre":"Media Hora","detalle":"Caramelos, 1 u.","precio":700,"tipo":0,"stock":true,"img":""},{"cat":"Galletitas","nombre":"Oreo","detalle":"117 g","precio":1900,"tipo":0,"stock":true,"img":""},{"cat":"Galletitas","nombre":"Pepitos","detalle":"118 g","precio":2100,"tipo":0,"stock":true,"img":""},{"cat":"Galletitas","nombre":"Sonrisas","detalle":"118 g","precio":1800,"tipo":0,"stock":true,"img":""},{"cat":"Galletitas","nombre":"Criollitas","detalle":"Paquete 3 u.","precio":2300,"tipo":0,"stock":true,"img":""},{"cat":"Galletitas","nombre":"Traviata","detalle":"Paquete 3 u.","precio":2000,"tipo":0,"stock":true,"img":""},{"cat":"Galletitas","nombre":"Chocolinas","detalle":"170 g","precio":2400,"tipo":0,"stock":true,"img":""},{"cat":"Mate","nombre":"Yerba Playadito","detalle":"500 g","precio":4800,"tipo":0,"stock":true,"img":""},{"cat":"Mate","nombre":"Yerba Taragüí","detalle":"500 g","precio":5200,"tipo":0,"stock":true,"img":""},{"cat":"Mate","nombre":"Yerba Cruz de Malta","detalle":"500 g","precio":4600,"tipo":0,"stock":true,"img":""},{"cat":"Mate","nombre":"Mate cocido La Virginia","detalle":"25 saquitos","precio":2400,"tipo":0,"stock":true,"img":""},{"cat":"Higiene","nombre":"Papel higiénico Higienol x4","detalle":"4 rollos","precio":3600,"tipo":0,"stock":true,"img":""},{"cat":"Higiene","nombre":"Dentífrico Colgate","detalle":"90 g","precio":2400,"tipo":0,"stock":true,"img":""},{"cat":"Higiene","nombre":"Cepillo de dientes Oral-B","detalle":"1 u.","precio":2200,"tipo":0,"stock":true,"img":""},{"cat":"Higiene","nombre":"Espuma de afeitar Gillette","detalle":"245 ml","precio":5800,"tipo":0,"stock":true,"img":""},{"cat":"Higiene","nombre":"Máquina Gillette Prestobarba3","detalle":"1 u.","precio":3200,"tipo":0,"stock":true,"img":""},{"cat":"Higiene","nombre":"Jabón Dove","detalle":"90 g","precio":1800,"tipo":0,"stock":true,"img":""},{"cat":"Higiene","nombre":"Desodorante Rexona","detalle":"150 ml","precio":4200,"tipo":0,"stock":true,"img":""},{"cat":"Higiene","nombre":"Shampoo Sedal","detalle":"340 ml","precio":4500,"tipo":0,"stock":true,"img":""},{"cat":"Limpieza","nombre":"Detergente Magistral","detalle":"300 ml","precio":3200,"tipo":0,"stock":true,"img":""},{"cat":"Limpieza","nombre":"Lavandina Ayudín","detalle":"1 L","precio":2000,"tipo":0,"stock":true,"img":""},{"cat":"Limpieza","nombre":"Esponja Scotch-Brite","detalle":"1 u.","precio":1500,"tipo":0,"stock":true,"img":""},{"cat":"Limpieza","nombre":"Servilletas","detalle":"Paquete x50","precio":1300,"tipo":0,"stock":true,"img":""},{"cat":"Limpieza","nombre":"Bolsas de residuos","detalle":"Pack x10","precio":1900,"tipo":0,"stock":true,"img":""},{"cat":"Varios","nombre":"Pilas Duracell AA","detalle":"Pack x2","precio":3500,"tipo":0,"stock":true,"img":""},{"cat":"Varios","nombre":"Encendedor Bic","detalle":"1 u.","precio":1800,"tipo":0,"stock":true,"img":""},{"cat":"Varios","nombre":"Cable USB-C","detalle":"1 m","precio":5500,"tipo":0,"stock":true,"img":""},{"cat":"Varios","nombre":"Auriculares","detalle":"Con cable","precio":6500,"tipo":0,"stock":true,"img":""},{"cat":"Varios","nombre":"Alcohol en gel","detalle":"250 ml","precio":2200,"tipo":0,"stock":true,"img":""},{"cat":"Varios","nombre":"Curitas","detalle":"Caja x10","precio":1200,"tipo":0,"stock":true,"img":""},{"cat":"Varios","nombre":"Pañuelos Carilina","detalle":"Pack x6","precio":1100,"tipo":0,"stock":true,"img":""},{"cat":"Sublimación","nombre":"Taza blanca sublimada","detalle":"Cerámica 325 ml","precio":8500,"tipo":1,"stock":true,"img":""},{"cat":"Sublimación","nombre":"Taza mágica","detalle":"Cambia con el calor","precio":11500,"tipo":1,"stock":true,"img":""},{"cat":"Sublimación","nombre":"Remera sublimada","detalle":"Frente completo","precio":14500,"tipo":1,"stock":true,"img":""},{"cat":"Sublimación","nombre":"Gorra sublimada","detalle":"Visera con tu diseño","precio":9500,"tipo":1,"stock":true,"img":""},{"cat":"Sublimación","nombre":"Termo sublimado","detalle":"Acero 500 ml","precio":18500,"tipo":1,"stock":false,"img":"","visible":false},{"cat":"Sublimación","nombre":"Funda de celular","detalle":"Indicá el modelo","precio":9800,"tipo":1,"stock":false,"img":"","visible":false},{"cat":"Sublimación","nombre":"Almohadón","detalle":"40 x 40 cm","precio":12500,"tipo":1,"stock":false,"img":"","visible":false},{"cat":"Sublimación","nombre":"Llavero sublimado","detalle":"Acrílico o MDF","precio":3500,"tipo":1,"stock":true,"img":""},{"cat":"Sublimación","nombre":"Mousepad","detalle":"20 x 24 cm","precio":6500,"tipo":1,"stock":false,"img":"","visible":false},{"cat":"Sublimación","nombre":"Vaso cervecero","detalle":"475 ml","precio":9000,"tipo":1,"stock":true,"img":""},{"cat":"Sublimación","nombre":"Rompecabezas","detalle":"30 piezas con tu foto","precio":10500,"tipo":1,"stock":false,"img":"","visible":false},{"cat":"Sublimación","nombre":"Posavasos","detalle":"Pack x4","precio":7500,"tipo":1,"stock":false,"img":"","visible":false},{"cat":"Stickers","nombre":"Stickers personalizados x10","detalle":"Hasta 5 cm, vinilo","precio":4500,"tipo":1,"stock":true,"img":""},{"cat":"Stickers","nombre":"Stickers personalizados x50","detalle":"Hasta 5 cm, vinilo","precio":14000,"tipo":1,"stock":true,"img":""},{"cat":"Stickers","nombre":"Plancha A4 de stickers","detalle":"Varios diseños","precio":6500,"tipo":1,"stock":true,"img":""},{"cat":"Stickers","nombre":"Stickers holográficos x10","detalle":"Hasta 5 cm","precio":6500,"tipo":1,"stock":true,"img":""},{"cat":"Stickers","nombre":"Stickers resistentes al agua x20","detalle":"Vinilo laminado","precio":9500,"tipo":1,"stock":true,"img":""},{"cat":"Navidad","nombre":"Pan dulce Bagley","detalle":"500 g","precio":7500,"tipo":0,"stock":true,"img":"https://i.ibb.co/WN3C0p5K/9379cc987bdb.jpg"},{"cat":"Navidad","nombre":"Pan dulce Terrabusi","detalle":"500 g","precio":7200,"tipo":0,"stock":true,"img":"https://i.ibb.co/Q3mwRHGH/27751e74d018.jpg"},{"cat":"Navidad","nombre":"Budín Marmolado Arcor","detalle":"215 g","precio":3800,"tipo":0,"stock":true,"img":"","visible":true},{"cat":"Navidad","nombre":"Garrapiñada de maní Arcor","detalle":"80 g","precio":2400,"tipo":0,"stock":true,"img":""},{"cat":"Navidad","nombre":"Almendras garrapiñadas Arcor","detalle":"100 g","precio":6000,"tipo":0,"stock":true,"img":""},{"cat":"Navidad","nombre":"Mantecol","detalle":"Barra 111 g","precio":2800,"tipo":0,"stock":true,"img":""},{"cat":"Navidad","nombre":"Turrón Bonafide","detalle":"100 g","precio":1300,"tipo":0,"stock":true,"img":""},{"cat":"Navidad","nombre":"Sidra Real","detalle":"720 ml","precio":6200,"tipo":0,"stock":true,"img":""},{"cat":"Navidad","nombre":"Sidra 1888","detalle":"750 ml","precio":7800,"tipo":0,"stock":true,"img":""},{"cat":"Navidad","nombre":"Mix de frutas secas","detalle":"200 g","precio":5200,"tipo":0,"stock":true,"img":"","visible":false},{"cat":"Navidad","nombre":"Nueces peladas","detalle":"100 g","precio":4800,"tipo":0,"stock":true,"img":"","visible":false},{"cat":"Navidad","nombre":"Pasas de uva","detalle":"100 g","precio":1800,"tipo":0,"stock":true,"img":"","visible":false},{"cat":"Navidad","nombre":"Confites navideños","detalle":"150 g","precio":2900,"tipo":0,"stock":true,"img":"","visible":false},{"cat":"Ofertas","nombre":"Pack Alfajores Guaymallén x6","detalle":"Dulce de leche","precio":4800,"antes":5400,"tipo":0,"stock":true,"img":""},{"cat":"Ofertas","nombre":"Coca-Cola 2,25 L x2","detalle":"Dos botellas","precio":7800,"antes":8400,"tipo":0,"stock":true,"img":""},{"cat":"Ofertas","nombre":"Lay’s Clásicas x2","detalle":"85 g cada una","precio":5600,"antes":6200,"tipo":0,"stock":true,"img":""},{"cat":"Ofertas","nombre":"Pack Oreo x3","detalle":"117 g cada una","precio":5000,"antes":5700,"tipo":0,"stock":true,"img":""},{"cat":"Ofertas","nombre":"Cerveza Quilmes x6","detalle":"Lata 473 ml","precio":11500,"antes":12600,"tipo":0,"stock":true,"img":""},{"cat":"Ofertas","nombre":"Yerba Playadito 1 kg","detalle":"Paquete 1 kg","precio":8800,"antes":9600,"tipo":0,"stock":true,"img":""},{"cat":"Gaseosas","nombre":"Manaos Lima 2,25 L","detalle":"Botella","precio":2500,"tipo":0,"stock":true,"img":"https://i.ibb.co/gbv5gqVv/4f95597fcea8.jpg"},{"cat":"Gaseosas","nombre":"Manaos Pomelo 2,25 L","detalle":"Botella","precio":2500,"tipo":0,"stock":true,"img":"https://i.ibb.co/9mv0gdLt/b5929d738c0d.jpg"},{"cat":"Gaseosas","nombre":"Manaos Naranja 2,25 L","detalle":"Botella","precio":2500,"tipo":0,"stock":true,"img":"https://i.ibb.co/GQ0T1VfG/c03b354dfa7c.jpg"},{"cat":"Gaseosas","nombre":"Manaos Tonica 2,25 L","detalle":"Botella","precio":2500,"tipo":0,"stock":true,"img":"https://i.ibb.co/hR6c10YL/6cd6d581083c.jpg"},{"cat":"Gaseosas","nombre":"Sprite Lima-Limón 2,25 Lt.","detalle":"Botella","precio":6500,"tipo":0,"stock":true,"img":"https://i.ibb.co/xND9Ksj/e1895e86b6c2.jpg"},{"cat":"Energizantes","nombre":"Gatore Cool Blue","detalle":"Botella 500ml","precio":2400,"tipo":0,"stock":true,"img":""}]}</script>
+<script>
+const HASH = "aacc00eb89c347fca5c12cdb8c8b51e7235d59b3fb42eafba7d346bb9c82a3bc";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+function match(q, p){ const hay = norm(p.nombre + " " + p.cat + " " + (p.detalle || "")), hc = hay.replace(/[^a-z0-9]/g, ""); return q.split(/\s+/).every(t => hay.includes(t) || hc.includes(t.replace(/[^a-z0-9]/g, ""))); }
+const ini = n => n.split(" ").slice(0, 2).map(w => w[0]).join("").toUpperCase();
+const GR = "Recibimos tu pedido y ya lo estamos preparando. Gracias por elegirnos, ¡que lo disfrutes!";
+let D, cur, dirty = false;
+function mark(){ dirty = true; $("st").textContent = "Cambios sin guardar"; try { localStorage.setItem("afk-draft", JSON.stringify(D)); } catch (_) {} }
+window.onbeforeunload = () => dirty ? "" : undefined;
+async function sha(s){ const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
+$("lf").onsubmit = async e => {
+  e.preventDefault();
+  try {
+    if (await sha($("u").value.trim().toLowerCase() + ":" + $("p").value) === HASH) { try { sessionStorage.setItem("afk", "1"); } catch (_) {} start(); }
+    else $("le").textContent = "Usuario o contraseña incorrectos.";
+  } catch (_) { $("le").textContent = "Abrí el panel desde una dirección https."; }
+};
+function start(){
+  $("lg").hidden = true; $("app").hidden = false;
+  loadRemote().catch(() => JSON.parse($("fb").textContent)).then(d => { D = d; try { const dr = localStorage.getItem("afk-draft"); if (dr && dr !== JSON.stringify(D) && confirm("Encontré cambios sin publicar guardados en este navegador. ¿Querés recuperarlos?")) { D = JSON.parse(dr); dirty = true; $("st").textContent = "Cambios sin guardar"; } } catch (_) {} sync(); render(); });
+}
+try { if (sessionStorage.getItem("afk") === "1") start(); } catch (_) {}
+$("lo").onclick = () => { try { sessionStorage.removeItem("afk"); } catch (_) {} location.reload(); };
+function sync(){
+  const c = D.config; c.secciones = c.secciones || [];
+  D.productos.forEach(p => { if (!c.secciones.includes(p.cat)) c.secciones.push(p.cat); });
+  if (!c.promos) c.promos = c.promo ? [c.promo] : [];
+  delete c.promo;
+  c.acento = c.acento || "#ff3d8b"; c.fondo = c.fondo || "#ffffff"; c.credito = c.credito ?? "Diseño web Sync · Jonathan Oroño"; c.horario = c.horario || { desde: "", hasta: "", cerrado: false }; c.limite = c.limite || 10; c.pago = c.pago || { alias: "OROANY8486", titular: "OROÑO ANY ELIZABETH" }; c.nombre = c.nombre || "AF Kiosco"; c.lema = c.lema ?? "Todo lo que necesitás, rápido."; c.gracias = c.gracias || GR;
+  if (!c.secciones.includes(cur)) cur = c.secciones[0];
+}
+function render(){ rS(); rP(); rA(); }
+function rS(){ $("sc").innerHTML = D.config.secciones.map(s => `<button data-s="${esc(s)}" aria-pressed="${s === cur}">${esc(s)}<small>${D.productos.filter(p => p.cat === s).length}</small></button>`).join(""); }
+function rP(){
+  const q = norm($("q").value), T = [["0", "Normal"], ["1", "Personalizable"], ["2", "Con aderezos"]];
+  $("sh").hidden = !!q; $("sn").value = cur || ""; $("pa").hidden = !!q;
+  const list = D.productos.map((p, i) => [p, i]).filter(([p]) => q ? match(q, p) : p.cat === cur);
+  $("pl").innerHTML = list.map(([p, i]) => `<div class="pc${p.visible === false ? " off" : ""}"><label class="th" title="Subir o cambiar foto">${p.img ? `<img src="${p.img}" alt="">` : `<span>${esc(ini(p.nombre))}</span>`}<em>${p.img ? "Cambiar foto" : "Subir foto"}</em><input type="file" accept="image/*" hidden data-im="${i}"></label><div class="f"><input data-i="${i}" data-f="nombre" value="${esc(p.nombre)}" aria-label="Nombre" placeholder="Nombre"><input data-i="${i}" data-f="detalle" value="${esc(p.detalle)}" aria-label="Detalle" placeholder="Detalle (ej: 500 ml)"></div><div class="g"><label class="pr">$<input type="number" min="0" step="50" data-i="${i}" data-f="precio" value="${p.precio}" aria-label="Precio"></label><label class="pr" title="Precio anterior: se muestra tachado y marca la oferta">antes $<input type="number" min="0" step="50" data-i="${i}" data-f="antes" value="${p.antes || ""}" aria-label="Precio anterior" placeholder="oferta"></label><label class="sw"><input type="checkbox" data-i="${i}" data-f="stock" ${p.stock ? "checked" : ""}><i></i><span>${p.stock ? "Disponible" : "Sin stock"}</span></label><label class="sw" title="Si lo ocultás, no aparece en la tienda"><input type="checkbox" data-i="${i}" data-f="visible" ${p.visible !== false ? "checked" : ""}><i></i><span>${p.visible !== false ? "Visible" : "Oculto"}</span></label><select data-i="${i}" data-f="tipo" aria-label="Tipo">${T.map(o => `<option value="${o[0]}" ${+o[0] === p.tipo ? "selected" : ""}>${o[1]}</option>`).join("")}</select>${q ? `<select data-i="${i}" data-f="cat" aria-label="Sección">${D.config.secciones.map(s => `<option ${s === p.cat ? "selected" : ""}>${esc(s)}</option>`).join("")}</select>` : ""}<span class="ac">${p.img ? `<button data-rm="${i}">Quitar foto</button>` : ""}<button data-del="${i}">Eliminar</button></span></div></div>`).join("") || `<p class="em">No hay productos acá. Tocá “Agregar producto”.</p>`;
+}
+const KEY = "afk-imgbb";
+function getKey(){ try { return localStorage.getItem(KEY) || ""; } catch (_) { return ""; } }
+function rK(){ $("ik").value = getKey(); $("im2").textContent = getKey() ? "Conectado: las fotos nuevas se suben a ImgBB." : "Sin conectar: las fotos se guardan dentro del catálogo (más pesado)."; }
+$("ik").onchange = () => { try { localStorage.setItem(KEY, $("ik").value.trim()); } catch (_) {} rK(); };
+function fit(f, max, type, q){
+  return new Promise((res, rej) => {
+    const r = new FileReader(); r.onerror = rej;
+    r.onload = () => { const m = new Image(); m.onerror = rej; m.onload = () => {
+      const s = Math.min(1, max / Math.max(m.width, m.height)), c = document.createElement("canvas"); c.width = Math.round(m.width * s); c.height = Math.round(m.height * s);
+      const x = c.getContext("2d"); if (type === "image/jpeg") { x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); }
+      x.drawImage(m, 0, 0, c.width, c.height); res(c.toDataURL(type, q)); }; m.src = r.result; };
+    r.readAsDataURL(f);
+  });
+}
+async function saveImg(f, small, type, big){
+  type = type || "image/jpeg";
+  const key = getKey();
+  if (key) {
+    try {
+      const d = await fit(f, big || 600, type, .85), fd = new FormData(); fd.append("image", d.split(",")[1]);
+      const r = await fetch("https://api.imgbb.com/1/upload?key=" + encodeURIComponent(key), { method: "POST", body: fd }), j = await r.json();
+      if (j && j.success && j.data && j.data.url) return j.data.url;
+      throw new Error("imgbb");
+    } catch (_) { $("st").textContent = "No se pudo subir al hosting: la foto quedó dentro del catálogo."; }
+  }
+  return fit(f, small, type, .82);
+}
+function shrink(f, cb){
+  const r = new FileReader();
+  r.onload = () => { const m = new Image(); m.onload = () => {
+    const c = document.createElement("canvas"), x = c.getContext("2d"); c.width = c.height = 240;
+    x.fillStyle = "#fff"; x.fillRect(0, 0, 240, 240);
+    const s = Math.min(240 / m.width, 240 / m.height); x.drawImage(m, (240 - m.width * s) / 2, (240 - m.height * s) / 2, m.width * s, m.height * s);
+    cb(c.toDataURL("image/jpeg", .82)); }; m.src = r.result; };
+  r.readAsDataURL(f);
+}
+$("pl").addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.im != null) { const f = t.files[0]; if (f) { const ix = t.dataset.im; $("st").textContent = "Subiendo foto…"; saveImg(f, 240).then(u => { D.productos[ix].img = u; mark(); rP(); if (getKey() && /^https?:/.test(u)) $("st").textContent = "Foto subida al hosting. Descargá el catálogo para publicar."; }); } return; }
+  const i = t.dataset.i; if (i == null) return;
+  const f = t.dataset.f;
+  D.productos[i][f] = (f === "stock" || f === "visible") ? t.checked : (f === "precio" || f === "tipo" || f === "antes") ? +t.value : t.value;
+  if (f === "stock") t.closest("label").querySelector("span").textContent = t.checked ? "Disponible" : "Sin stock";
+  if (f === "visible") { t.closest("label").querySelector("span").textContent = t.checked ? "Visible" : "Oculto"; t.closest(".pc").classList.toggle("off", !t.checked); }
+  mark(); if (f === "cat") { rS(); rP(); }
+});
+$("pl").addEventListener("click", e => {
+  const d = e.target.closest("[data-del]"), r = e.target.closest("[data-rm]");
+  if (d && confirm("¿Eliminar este producto?")) { D.productos.splice(+d.dataset.del, 1); mark(); render(); }
+  if (r) { D.productos[+r.dataset.rm].img = ""; mark(); rP(); }
+});
+$("q").oninput = rP;
+$("sc").onclick = e => { const b = e.target.closest("[data-s]"); if (b) { cur = b.dataset.s; $("q").value = ""; rS(); rP(); } };
+$("sa").onclick = () => {
+  const n = (prompt("Nombre de la nueva sección") || "").trim();
+  if (!n) return;
+  if (D.config.secciones.includes(n)) { cur = n; $("q").value = ""; return render(); }
+  D.config.secciones.push(n); cur = n; $("q").value = ""; mark(); render();
+};
+$("sn").onchange = () => {
+  const n = $("sn").value.trim(); if (!n || n === cur) { $("sn").value = cur; return; }
+  if (D.config.secciones.includes(n)) { $("sn").value = cur; return alert("Ya existe una sección con ese nombre."); }
+  D.productos.forEach(p => { if (p.cat === cur) p.cat = n; });
+  D.config.secciones = D.config.secciones.map(s => s === cur ? n : s); cur = n; mark(); render();
+};
+function mv(d){ const L = D.config.secciones, k = L.indexOf(cur), j = k + d; if (k < 0 || j < 0 || j >= L.length) return; [L[k], L[j]] = [L[j], L[k]]; mark(); rS(); }
+$("su").onclick = () => mv(-1); $("sb").onclick = () => mv(1);
+$("sd").onclick = () => {
+  if (!cur) return;
+  const n = D.productos.filter(p => p.cat === cur).length;
+  if (!confirm(`¿Eliminar la sección “${cur}”${n ? ` y sus ${n} productos` : ""}?`)) return;
+  D.productos = D.productos.filter(p => p.cat !== cur); D.config.secciones = D.config.secciones.filter(s => s !== cur);
+  sync(); mark(); render();
+};
+$("pa").onclick = () => {
+  if (!cur) return alert("Primero creá una sección.");
+  D.productos.push({ cat: cur, nombre: "Nuevo producto", detalle: "", precio: 0, tipo: 0, stock: true, img: "" });
+  mark(); render();
+  const l = $("pl").querySelectorAll(".pc"), last = l[l.length - 1];
+  if (last) { last.scrollIntoView({ behavior: "smooth", block: "center" }); const n = last.querySelector("[data-f=nombre]"); n.focus(); n.select(); }
+};
+$("bp").onclick = () => {
+  const x = +$("bx").value; if (!x) return alert("Escribí un porcentaje, por ejemplo 10 o -5.");
+  const all = $("bs").value === "all";
+  if (!confirm(`¿Cambiar ${x}% los precios de ${all ? "toda la tienda" : "esta sección"}? Se redondea a $50.`)) return;
+  D.productos.forEach(p => { if (all || p.cat === cur) p.precio = Math.max(0, Math.round(p.precio * (1 + x / 100) / 50) * 50); });
+  $("bx").value = ""; mark(); rP();
+};
+const TIPOS = ["Normal", "Personalizable", "Con aderezos"];
+function xlsxBuild(){
+  const ord = c => { const k = D.config.secciones.indexOf(c); return k < 0 ? 999 : k; };
+  const rows = D.productos.map((p, i) => ({ i, p })).sort((x, y) => ord(x.p.cat) - ord(y.p.cat) || x.i - y.i).map(({ p }) => ({
+    "Sección": p.cat, "Producto": p.nombre, "Detalle": p.detalle || "", "Precio": p.precio, "Precio antes": p.antes || "",
+    "Stock": p.stock ? "Sí" : "No", "Visible": p.visible === false ? "No" : "Sí", "Tipo": TIPOS[p.tipo] || "Normal", "Foto (URL)": /^https?:/.test(p.img || "") ? p.img : "" }));
+  const ws = XLSX.utils.json_to_sheet(rows);
+  ws["!cols"] = [16, 38, 30, 10, 13, 8, 8, 15, 44].map(w => ({ wch: w })); ws["!autofilter"] = { ref: ws["!ref"] };
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Productos");
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([["Cómo usar este Excel"], ["1) Cambiá precios, Stock (Sí/No) o Visible (Sí/No) y guardá el archivo."], ["2) En el panel: pestaña Excel → Importar Excel. Los productos se reconocen por Sección + Producto."], ["3) Para agregar un producto, escribí una fila nueva con Sección y Producto."], ["4) Tipo: Normal, Personalizable o Con aderezos."], ["5) Precio antes: poné 0 para quitar la oferta. Foto (URL): vacío = no cambia la foto."], ["6) Para sacar un producto de la tienda sin borrarlo, poné Visible = No."], ["7) Después de importar, tocá Publicar en la tienda."]]), "Instrucciones");
+  return wb;
+}
+$("xe").onclick = () => { try { XLSX.writeFile(xlsxBuild(), "stock-af-kiosco.xlsx"); $("xm").textContent = "Excel descargado. Editalo y volvé a importarlo acá."; } catch (_) { $("xm").textContent = "No pude generar el Excel."; } };
+const num = v => { if (typeof v === "number") return v; let t = String(v ?? "").replace(/[^0-9,.\-]/g, ""); if (!t) return NaN; if (/,\d{1,2}$/.test(t)) t = t.replace(/\./g, "").replace(",", "."); else t = t.replace(/[.,](?=\d{3}(\D|$))/g, ""); return parseFloat(t); };
+const si = v => !["no", "0", "false", "falso", "agotado", "sin stock", "oculto", "n"].includes(norm(v));
+function importRows(rows, ocultar){
+  let up = 0, nw = 0, hid = 0; const hit = new Set();
+  rows.forEach(r => {
+    const o = {}; Object.keys(r).forEach(k => o[norm(k).replace(/\s*\(.*?\)\s*/g, "").trim()] = r[k]);
+    const n = o.producto ?? o.nombre; if (n == null || String(n).trim() === "") return;
+    const cat = (o.seccion ?? o.categoria) != null && String(o.seccion ?? o.categoria).trim() ? String(o.seccion ?? o.categoria).trim() : "";
+    let p = cat ? D.productos.find(x => norm(x.cat) === norm(cat) && norm(x.nombre) === norm(n)) : D.productos.find(x => norm(x.nombre) === norm(n));
+    if (!p) { const m = D.productos.filter(x => norm(x.nombre) === norm(n)); if (m.length === 1) p = m[0]; }
+    if (!p) { p = { cat: cat || "Varios", nombre: String(n).trim(), detalle: "", precio: 0, tipo: 0, stock: true, img: "" }; D.productos.push(p); nw++; } else up++;
+    hit.add(p);
+    if (cat) p.cat = cat;
+    if (o.precio != null && o.precio !== "") { const v = num(o.precio); if (isFinite(v) && v >= 0) p.precio = v; }
+    if (o["precio antes"] != null && o["precio antes"] !== "") { const v = num(o["precio antes"]); if (isFinite(v)) { if (v > 0) p.antes = v; else delete p.antes; } }
+    if (o.detalle != null) p.detalle = String(o.detalle);
+    const st = o.stock ?? o.cantidad; if (st !== undefined && st !== "") p.stock = isNaN(Number(st)) ? si(st) : Number(st) > 0;
+    if (o.visible !== undefined && o.visible !== "") { if (si(o.visible)) delete p.visible; else p.visible = false; }
+    if (o.tipo !== undefined && o.tipo !== "") { const t = norm(o.tipo); p.tipo = !isNaN(Number(t)) && Number(t) >= 0 && Number(t) <= 2 ? Number(t) : t.includes("aderez") ? 2 : t.includes("personal") ? 1 : 0; }
+    if (o.foto && /^https?:/i.test(String(o.foto).trim())) p.img = String(o.foto).trim();
+  });
+  if (ocultar) D.productos.forEach(p => { if (!hit.has(p) && p.visible !== false) { p.visible = false; hid++; } });
+  sync(); mark(); render();
+  return `Listo: ${up} actualizados, ${nw} nuevos${ocultar ? ", " + hid + " ocultados" : ""}. Revisalos en Productos y tocá “Publicar en la tienda”.`;
+}
+async function leerExcel(buf){
+  const wb = XLSX.read(buf), nm = wb.SheetNames.find(n => norm(n) === "productos") || wb.SheetNames[0];
+  return importRows(XLSX.utils.sheet_to_json(wb.Sheets[nm]), $("xo").checked);
+}
+$("xf").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { $("xm").textContent = await leerExcel(await f.arrayBuffer()); } catch (_) { $("xm").textContent = "No pude leer el archivo. Usá el Excel descargado desde acá, o un .xlsx/.csv con una fila de títulos."; }
+  e.target.value = "";
+};
+/* ---- nube gratuita: GitHub ---- */
+const GHK = "afk-gh", GH0 = { repo: "sdjtvmedios/kioscoany", branch: "main", token: "" };
+const GH = () => { try { return Object.assign({}, GH0, JSON.parse(localStorage.getItem(GHK) || "{}")); } catch (_) { return Object.assign({}, GH0); } };
+const rGh = () => { const g = GH(); $("gr").value = g.repo; $("gb").value = g.branch; $("gt").value = g.token; };
+const ghSave = () => { try { localStorage.setItem(GHK, JSON.stringify({ repo: $("gr").value.trim() || GH0.repo, branch: $("gb").value.trim() || "main", token: $("gt").value.trim() })); } catch (_) {} };
+["gr", "gb", "gt"].forEach(i => { $(i).onchange = ghSave; });
+const ghH = () => ({ Authorization: "Bearer " + GH().token, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" });
+const b64b = u8 => { let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+const ghUrl = p => `https://api.github.com/repos/${GH().repo}/contents/${p}`;
+async function ghErr(r){
+  let m = ""; try { m = (await r.json()).message; } catch (_) {}
+  return new Error((r.status === 401 ? "El token no es válido o venció." : r.status === 403 ? "El token no tiene permiso (Contents: Read and write) o se alcanzó un límite." : r.status === 404 ? "No encuentro el repositorio o la rama. Revisá usuario/repositorio y la rama." : "Error " + r.status) + (m ? " (" + m + ")" : ""));
+}
+async function ghPut(path, b64, msg){
+  ghSave(); const g = GH(); if (!g.token) throw new Error("Falta pegar el token de GitHub (pestaña Excel).");
+  for (let t = 0; t < 2; t++) {
+    let sha; const r0 = await fetch(ghUrl(path) + "?ref=" + encodeURIComponent(g.branch) + "&t=" + Date.now(), { headers: ghH() });
+    if (r0.ok) sha = (await r0.json()).sha; else if (r0.status !== 404) throw await ghErr(r0);
+    const r = await fetch(ghUrl(path), { method: "PUT", headers: ghH(), body: JSON.stringify(Object.assign({ message: msg, content: b64, branch: g.branch }, sha ? { sha } : {})) });
+    if (r.ok) return; if (r.status === 409 || r.status === 422) continue; throw await ghErr(r);
+  }
+  throw new Error("GitHub no aceptó el cambio por un conflicto. Probá de nuevo.");
+}
+async function ghGetRaw(path){
+  const g = GH(); const r = await fetch(ghUrl(path) + "?ref=" + encodeURIComponent(g.branch) + "&t=" + Date.now(), { headers: Object.assign(ghH(), { Accept: "application/vnd.github.raw+json" }) });
+  if (!r.ok) throw await ghErr(r); return r;
+}
+function loadRemote(){
+  const pages = () => fetch("catalogo.json?" + Date.now()).then(r => { if (!r.ok) throw 0; return r.json(); });
+  if (!GH().token) return pages();
+  return ghGetRaw("catalogo.json").then(r => r.json()).catch(pages);
+}
+const gmsg = t => { $("gm").textContent = t; };
+$("gtest").onclick = async () => {
+  ghSave(); gmsg("Probando…");
+  try { const g = GH(); if (!g.token) throw new Error("Falta pegar el token."); const r = await fetch("https://api.github.com/repos/" + g.repo, { headers: ghH() }); if (!r.ok) throw await ghErr(r); const j = await r.json(); gmsg(j.permissions && !j.permissions.push ? "Conecta, pero el token solo puede leer. Dale permiso Contents: Read and write." : "Conexión lista ✓ Repositorio " + j.full_name + "."); }
+  catch (e) { gmsg("No se pudo: " + e.message); }
+};
+async function publicar(){
+  if (!D) return; $("st").textContent = "Publicando…"; gmsg("Publicando…");
+  try {
+    await ghPut("catalogo.json", b64b(new TextEncoder().encode(JSON.stringify(D))), "Actualizar catálogo desde el panel");
+    dirty = false; $("st").textContent = "Publicado ✓ En 1 o 2 minutos se ve en la tienda."; gmsg("Publicado ✓ GitHub Pages tarda 1 o 2 minutos en mostrar los cambios. Recargá la tienda pasado ese tiempo.");
+  } catch (e) { $("st").textContent = "No se pudo publicar"; gmsg("No se pudo publicar: " + e.message); alert("No se pudo publicar: " + e.message); }
+}
+$("pub").onclick = publicar; $("gpub").onclick = publicar;
+$("gxs").onclick = async () => {
+  gmsg("Guardando Excel en la nube…");
+  try { await ghPut("datos/stock.xlsx", b64b(new Uint8Array(XLSX.write(xlsxBuild(), { type: "array", bookType: "xlsx" }))), "Guardar Excel de stock desde el panel"); gmsg("Excel guardado en la nube ✓ (datos/stock.xlsx en tu repositorio)."); }
+  catch (e) { gmsg("No se pudo guardar: " + e.message); }
+};
+$("gxl").onclick = async () => {
+  gmsg("Buscando el Excel en la nube…");
+  try { const r = await ghGetRaw("datos/stock.xlsx"); gmsg(await leerExcel(await r.arrayBuffer())); }
+  catch (e) { gmsg("No se pudo traer: " + e.message + " (¿ya guardaste uno?)"); }
+};
+$("fmv").onclick = async () => {
+  if (!getKey()) return alert("Primero pegá tu clave de ImgBB en “Tienda y descuentos”.");
+  const L = D.productos.filter(p => /^data:image\//.test(p.img || "")); if (!L.length) { $("fmm").textContent = "No hay fotos dentro del catálogo: todo está en el hosting ✓"; return; }
+  let ok = 0; for (const p of L) { $("fmm").textContent = `Subiendo ${ok + 1} de ${L.length}…`; const u = await uploadData(p.img); if (!/^https?:/.test(u)) break; p.img = u; ok++; mark(); }
+  render(); $("fmm").textContent = `Listo: ${ok} de ${L.length} fotos pasaron al hosting. Tocá “Publicar en la tienda”.`;
+};
+function rA(){
+  const c = D.config; $("tn").value = c.nombre; $("tl").value = c.lema; $("aw").value = c.wsp; $("tg").value = c.gracias; $("tlm").value = c.limite; $("pal").value = c.pago.alias; $("pti").value = c.pago.titular;
+  rApp(c); rK(); rGh(); $("pm").innerHTML = c.promos.map((p, i) => `<div class="pmr"><input data-k="codigo" data-p="${i}" value="${esc(p.codigo)}" aria-label="Código"><input type="number" min="0" max="100" data-k="pct" data-p="${i}" value="${p.pct}" aria-label="Descuento"><input type="number" min="1" data-k="min" data-p="${i}" value="${p.min}" aria-label="Mínimo"><button data-px="${i}" aria-label="Quitar código">×</button></div>`).join("") || '<p>Sin códigos activos.</p>';
+}
+[["tn", "nombre"], ["tl", "lema"], ["tg", "gracias"]].forEach(([id, k]) => $(id).onchange = () => { D.config[k] = $(id).value; mark(); });
+$("tlm").onchange = () => { D.config.limite = Math.max(1, +$("tlm").value || 10); mark(); };
+$("pal").onchange = () => { D.config.pago.alias = $("pal").value.trim(); mark(); }; $("pti").onchange = () => { D.config.pago.titular = $("pti").value.trim(); mark(); };
+$("aw").onchange = () => { D.config.wsp = $("aw").value.replace(/\D/g, ""); mark(); };
+$("pm").addEventListener("change", e => { const t = e.target, p = t.dataset.p; if (p == null) return; const k = t.dataset.k; D.config.promos[p][k] = k === "codigo" ? t.value.trim().toUpperCase() : +t.value; mark(); });
+$("pm").addEventListener("click", e => { const b = e.target.closest("[data-px]"); if (b) { D.config.promos.splice(+b.dataset.px, 1); mark(); rA(); } });
+$("pnw").onclick = () => { D.config.promos.push({ codigo: "NUEVO", pct: 5, min: 1 }); mark(); rA(); };
+const FONDOS = ["#f4f4f6", "#ffffff", "#111111", "#ffe0ec", "#dff1ff", "#e4f6e8", "#fff1cf"];
+function rApp(c){
+  $("cac").value = c.acento; $("fci").value = c.fondo; $("fbs").textContent = c.fondoImg ? "Imagen de fondo cargada." : "Sin imagen de fondo."; $("hd").value = c.horario.desde; $("hh").value = c.horario.hasta; $("hc").checked = !!c.horario.cerrado;
+  $("fo").innerHTML = FONDOS.map(f => `<button type="button" data-fo="${f}" aria-label="Fondo ${f}" style="width:34px;height:34px;border-radius:50%;background:${f};border:2px solid ${f === c.fondo ? "var(--pk)" : "#ddd"};padding:0"></button>`).join("");
+  document.documentElement.style.setProperty("--pk", c.acento);
+  rFv(); rUb();
+}
+$("fo").onclick = e => { const b = e.target.closest("[data-fo]"); if (b) { D.config.fondo = b.dataset.fo; mark(); rApp(D.config); } };
+$("cac").oninput = () => { D.config.acento = $("cac").value; document.documentElement.style.setProperty("--pk", D.config.acento); mark(); };
+$("hd").onchange = () => { D.config.horario.desde = $("hd").value; mark(); };
+$("hh").onchange = () => { D.config.horario.hasta = $("hh").value; mark(); };
+$("hc").onchange = () => { D.config.horario.cerrado = $("hc").checked; mark(); };
+function logoShrink(f, cb){
+  const r = new FileReader();
+  r.onload = () => { const m = new Image(); m.onload = () => { const s = Math.min(1, 160 / Math.max(m.width, m.height)), c = document.createElement("canvas"); c.width = Math.round(m.width * s); c.height = Math.round(m.height * s); c.getContext("2d").drawImage(m, 0, 0, c.width, c.height); cb(c.toDataURL("image/png")); }; m.src = r.result; };
+  r.readAsDataURL(f);
+}
+async function uploadData(d){
+  const key = getKey();
+  if (key) {
+    try {
+      const fd = new FormData(); fd.append("image", d.split(",")[1]);
+      const r = await fetch("https://api.imgbb.com/1/upload?key=" + encodeURIComponent(key), { method: "POST", body: fd }), j = await r.json();
+      if (j && j.success && j.data && j.data.url) return j.data.url;
+      throw 0;
+    } catch (_) { $("st").textContent = "No se pudo subir al hosting: quedó dentro del catálogo."; }
+  }
+  return d;
+}
+$("fci").oninput = () => { D.config.fondo = $("fci").value; mark(); rApp(D.config); };
+$("fbf").onchange = e => { const f = e.target.files[0]; if (!f) return; $("st").textContent = "Subiendo fondo…"; saveImg(f, 900, "image/jpeg", 1280).then(u => { D.config.fondoImg = u; mark(); rApp(D.config); }); e.target.value = ""; };
+$("fbx").onclick = () => { delete D.config.fondoImg; mark(); rApp(D.config); };
+function rFv(){ $("fvp").innerHTML = D.config.favicon ? `<img src="${esc(D.config.favicon)}" alt="">` : "<span>Tienda</span>"; }
+$("fvf").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { const m = new Image(); m.onerror = () => alert("No pude leer ese archivo. Probá con un PNG."); m.onload = async () => {
+    const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d"), s = Math.min(128 / m.width, 128 / m.height);
+    x.drawImage(m, (128 - m.width * s) / 2, (128 - m.height * s) / 2, m.width * s, m.height * s);
+    $("st").textContent = "Guardando icono…"; D.config.favicon = await uploadData(c.toDataURL("image/png")); mark(); rFv(); }; m.src = r.result; };
+  r.readAsDataURL(f); e.target.value = "";
+};
+$("fvx").onclick = () => { delete D.config.favicon; mark(); rFv(); };
+const UB_D = { direccion: "Calle 550 N° 830", detalle: "Esquina 515", zona: "Gobernador J. A. Costa, Florencio Varela, Buenos Aires", enlace: "https://maps.app.goo.gl/nFuEkzQD35LQaejh9" };
+const UB_LL = [-34.815194, -58.298528];
+const UB0 = () => { const u = D.config.ubicacion || (D.config.ubicacion = { lat: null, lng: null }); if (!isFinite(parseFloat(u.lat)) || !isFinite(parseFloat(u.lng))) { u.lat = UB_LL[0]; u.lng = UB_LL[1]; } Object.keys(UB_D).forEach(k => { if (!u[k] || (k === "zona" && u[k] === "Florencio Varela, Buenos Aires")) u[k] = UB_D[k]; }); return u; };
+const RED_D = { instagram: "https://www.instagram.com/sublimayf/", tiktok: "https://www.tiktok.com/@anybet20", facebook: "" };
+const RD = () => { const r = D.config.redes || (D.config.redes = { instagram: RED_D.instagram, tiktok: RED_D.tiktok, facebook: "" }); return r; };
+$("rig").onchange = () => { RD().instagram = $("rig").value.trim(); mark(); };
+$("rtt").onchange = () => { RD().tiktok = $("rtt").value.trim(); mark(); };
+$("rfb").onchange = () => { RD().facebook = $("rfb").value.trim(); mark(); };
+function rUb(){ const r = RD(); $("rig").value = r.instagram || ""; $("rtt").value = r.tiktok || ""; $("rfb").value = r.facebook || ""; const u = UB0(); $("ud").value = u.direccion || ""; $("uz").value = u.zona || ""; $("ur").value = u.detalle || ""; $("ue").value = u.enlace || ""; $("ula").value = u.lat ?? ""; $("ulo").value = u.lng ?? ""; }
+$("ud").onchange = () => { UB0().direccion = $("ud").value.trim(); mark(); };
+$("uz").onchange = () => { UB0().zona = $("uz").value.trim(); mark(); };
+$("ur").onchange = () => { UB0().detalle = $("ur").value.trim(); mark(); };
+$("ue").onchange = () => {
+  const u = UB0(); u.enlace = $("ue").value.trim();
+  const m = u.enlace.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || u.enlace.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
+  if (m) { u.lat = +m[1]; u.lng = +m[2]; $("us").textContent = "Leí el punto exacto del enlace ✓"; } else if (u.enlace) $("us").textContent = "Enlace guardado. Para que el mapa marque el punto exacto, abrilo en el navegador, copiá la dirección larga de la barra y pegala acá.";
+  mark(); rUb();
+};
+$("ula").onchange = () => { const v = parseFloat($("ula").value.replace(",", ".")); UB0().lat = isFinite(v) ? v : null; mark(); };
+$("ulo").onchange = () => { const v = parseFloat($("ulo").value.replace(",", ".")); UB0().lng = isFinite(v) ? v : null; mark(); };
+$("ux").onclick = () => { const u = UB0(); u.lat = null; u.lng = null; mark(); rUb(); $("us").textContent = "Mapa quitado."; };
+$("ub").onclick = async () => {
+  const u = UB0(); u.direccion = $("ud").value.trim(); u.zona = $("uz").value.trim() || "Florencio Varela, Buenos Aires";
+  if (!u.direccion) return alert("Escribí primero la dirección.");
+  $("us").textContent = "Buscando…";
+  try {
+    const q = encodeURIComponent(u.direccion + ", " + u.zona + ", Argentina");
+    const r = await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ar&q=" + q, { headers: { "Accept-Language": "es" } }), j = await r.json();
+    if (!j.length) { $("us").textContent = "No la encontré. Probá con otra forma de escribirla o cargá latitud y longitud a mano."; return; }
+    u.lat = +(+j[0].lat).toFixed(6); u.lng = +(+j[0].lon).toFixed(6); mark(); rUb(); $("us").textContent = "Ubicado ✓ Revisá que sea el lugar correcto y descargá el catálogo.";
+  } catch (_) { $("us").textContent = "No pude conectar. Podés cargar latitud y longitud a mano."; }
+};
+$("lj").onchange = async e => { const f = e.target.files[0]; if (!f) return; try { D = JSON.parse(await f.text()); sync(); render(); mark(); } catch (_) { alert("Ese archivo no es un catalogo.json válido."); } e.target.value = ""; };
+$("tb").onclick = e => {
+  const t = e.target.dataset.t; if (!t) return;
+  document.querySelectorAll("#tb button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === t));
+  document.querySelectorAll("section.tab").forEach(s => s.hidden = s.id !== "t-" + t);
+};
+$("dl").onclick = () => {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(D)], { type: "application/json" }));
+  a.download = "catalogo.json"; a.click(); dirty = false; $("st").textContent = "Descargado: subí catalogo.json al hosting reemplazando el anterior.";
+};
+</script>
+</body>
+</html>
